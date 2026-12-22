@@ -16,7 +16,7 @@ export function MobileMenu({ items }: HeaderNavProps) {
     <div className="ml-auto md:hidden">
       <button
         type="button"
-        className="flex size-11 items-center justify-center"
+        className="flex size-11 items-center justify-center text-background"
         onClick={() => setIsOpen(!isOpen)}
       >
         {isOpen ? <X /> : <Menu />}
