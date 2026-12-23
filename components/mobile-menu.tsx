@@ -13,7 +13,7 @@ export function MobileMenu({ items }: HeaderNavProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="ml-auto md:hidden">
+    <div className="md:hidden">
       <button
         type="button"
         className="flex size-11 items-center justify-center text-background"
