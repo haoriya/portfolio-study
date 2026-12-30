@@ -1,5 +1,7 @@
+import { CopyLinkButton } from "@/components/copy-link-button";
 import { categories } from "@/data/categories";
 import { getPublishedWorks } from "@/data/works";
+import { Mail, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -28,14 +30,14 @@ export default async function WorkDetailPage({
 
   // 미리보기 상자의 비율: 가로 영상이 기본, 세로 영상과 상세페이지는 좁고 길게
   const isDetailPage = work.category === "detail-page";
-  let previewSize = "aspect-video w-full lg:w-[38vw]";
-  if (video?.vertical) previewSize = "aspect-9/16 w-1/2 sm:w-2/5 lg:[18vw]";
-  if (isDetailPage) previewSize = "aspect-2/3 w-1/2 sm:w-2/5 lg:w-[18vw]";
+  let previewSize = "aspect-video w-full lg:w-[45vw]";
+  if (video?.vertical) previewSize = "aspect-9/16 w-1/2 sm:w-2/5 lg:[20vw]";
+  if (isDetailPage) previewSize = "aspect-2/3 w-1/2 sm:w-2/5 lg:w-[20vw]";
 
   return (
     <article>
       {/* 배경,미리보기 영상 */}
-      <div className="relative isolate overflow-hidden">
+      <div className="relative isolate overflow-hidden lg:px-12">
         {/* {배경: 흐린 그림 위에 검정 그라데이션 1장 또는 2장} */}
         <Image
           src={work.backdrop.src}
@@ -57,7 +59,7 @@ export default async function WorkDetailPage({
           {/* 미리보기: 그림 위에 소리 없는 영상 */}
           <div
             className={`relative shrink-0 self-center overflow-hidden rounded-md 
-          bg-card shadow-2xl shadow-background lg:order-last ${previewSize}`}
+          bg-card shadow-2xl shadow-background lg:order-last lg:mx-auto ${previewSize}`}
           >
             <Image
               src={isDetailPage ? work.poster.src : work.backdrop.src}
@@ -110,6 +112,29 @@ export default async function WorkDetailPage({
               {work.summary}
             </p>
 
+            {/* 버튼 모음 */}
+            <div className="mt-2 flex flex-wrap items-center gap-6">
+              <button
+                type="button"
+                className="flex h-13 min-w-56 items-center justify-center gap-2.5
+              rounded-full bg-accent px-8 text-base text-foreground
+              transition-colors cursor-pointer hover:bg-accent/80 lg:text-lg"
+              >
+                <Play className="size-5 fill-current" />
+                {isDetailPage ? "페이지 보기" : "영상 보기"}
+              </button>
+              <div className="flex items-center gap-4">
+                <CopyLinkButton />
+                <button
+                  className="flex min-w-14 flex-col items-center gap-1.5
+    text-sm leading-tight text-meta-foreground/80 transition-colors cursor-pointer hover:text-meta-foreground"
+                >
+                  <Mail />
+                  문의하기
+                </button>
+              </div>
+            </div>
+
             <div
               className="mt-2 flex flex-col gap-1.5 text-base
         leading-tight lg:text-lg"
@@ -130,7 +155,7 @@ export default async function WorkDetailPage({
       </div>
 
       {/* 작업 이야기 */}
-      <section className="mt-10 px-4 lg:mt-12.5 lg:px-12">
+      <section className="mt-10 px-4 lg:mt-12.5 lg:px-24">
         <h2 className="text-xl leading-normal font-bold lg:text-2xl">
           작업 이야기
         </h2>
@@ -142,7 +167,7 @@ export default async function WorkDetailPage({
             return (
               <div
                 key={label}
-                className="flex flex-col gap-2 rounded-md bg-muted-foreground/70 p-6"
+                className="flex flex-col gap-2 rounded-md bg-card/70 p-6"
               >
                 <p className="text-lg leading-tight font-bold text-primary">
                   {label}
