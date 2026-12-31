@@ -13,6 +13,7 @@
   --color-foreground: #ffffff; /* 글자 21:1 */
   --color-primary: #392923; /* 초코브라운 탑,테두리 보더 10.5:1 */
   --color-primary-foreground: #000000; /* 흰색 바탕 위 글자 10.5:1 */
+  --color-secondary: #718078; /* 차분한 세이지 그린, 둥근 단추 바탕 */
   --color-accent: #b98989; /* 더스티핑크 강조 버튼*/
   --color-muted-foreground: #d9b7ac
     /* 뮤티드로즈 보조포인트, 마우스올리는 버튼배경 */;
@@ -20,7 +21,7 @@
   --color-meta-foreground: #6f5148; /* 모카튜브 작업 개수 같은 정보 글자 */
   --color-faint-foreground: #6e6e6e; /* 입력칸 안내 글 */
 
-  --font-alice: "AliceDigitalLearning", sans-serif;
+  --font-alice: "AliceDigitalLearning", sans-serif; /* 앨리스폰트 */
 }
 
 @theme inline {

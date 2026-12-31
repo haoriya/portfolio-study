@@ -1,3 +1,4 @@
+import { ContactButton } from "@/components/contact-button";
 import { CopyLinkButton } from "@/components/copy-link-button";
 import { categories } from "@/data/categories";
 import { getPublishedWorks } from "@/data/works";
@@ -127,13 +128,7 @@ export default async function WorkDetailPage({
               </button>
               <div className="flex items-center gap-4">
                 <CopyLinkButton />
-                <button
-                  className="flex min-w-14 flex-col items-center gap-1.5
-    text-sm leading-tight text-meta-foreground/80 transition-colors cursor-pointer hover:text-meta-foreground"
-                >
-                  <Mail />
-                  문의하기
-                </button>
+                <ContactButton subject={`[작업 문의] ${work.title}`} />
               </div>
             </div>
 
